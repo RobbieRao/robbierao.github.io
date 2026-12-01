@@ -53,4 +53,4 @@ Original publication-year inconsistencies and role/degree differences are record
 
 Legacy publication, portfolio, CV, terminal, and office URLs remain as simple redirects to the relevant section or CV. The CV supports the browser’s Print / Save as PDF command.
 
-The 2026 ResearchGate audit and profile draft are in `content/RESEARCHGATE-AUDIT.md`. Three additional publications were verified through Crossref and institutional records and added to the homepage and CV; their exact metadata is in `content/researchgate-publication-verification.json`. The TAFFC review is labeled Accepted / In press, and no unverified publication month is displayed.
+The 2026 ResearchGate audit and profile draft are in `content/RESEARCHGATE-AUDIT.md`. Three additional publications were verified through Crossref and institutional records and added to the homepage and CV; their exact metadata is in `content/researchgate-publication-verification.json`. The TAFFC review now appears with its final issue citation, vol. 17, no. 4, pp. 5114–5133, Oct.–Dec. 2026. [DOI](https://doi.org/10.1109/TAFFC.2026.3711959).
