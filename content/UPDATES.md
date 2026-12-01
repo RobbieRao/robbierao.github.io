@@ -10,7 +10,7 @@ An update may use the event day, publication day, or public announcement day. Th
 | 2026-10-21 | Doctoral forum selection | First owner announcement and public website update on this date. The actual presentation date and selection notification date have not been supplied. Keep the status “selected.” |
 | 2026-10-08 | DisFace3DNet preprint | [arXiv v1 submission history](https://arxiv.org/abs/2610.11656). |
 | 2026-09-09 | StreetCure at eCAADe 2026 | Publisher-supplied Crossref conference start date; event September 9–11. The record supplies only a publication year, so this is not presented as its exact publication date. [DOI](https://doi.org/10.52842/conf.ecaade.2026.1.589). |
-| 2026-07-07 | TAFFC acceptance | Acceptance date supplied by the owner in the approved academic dossier. Publication entry remains Accepted / In press. |
+| 2026-07-07 | TAFFC acceptance | Acceptance date supplied by the owner in the approved academic dossier. |
 | 2026-06-17 | CoR defense and PhD candidacy | Exact day explicitly supplied by the owner on 2026-10-28. Replaces the earlier month-only record. |
 | 2026-04-26 | Shared Canvases at CAADRIA 2026 | Publisher-supplied Crossref conference start date; event April 26–May 2. Publication metadata provides only a year. [DOI](https://doi.org/10.52842/conf.caadria.2026.3.103). |
 | 2026-04-13 | Flowing Ink Resonator and CityCure | Both publisher-supplied Crossref records give this online publication date: [Flowing Ink](https://doi.org/10.1145/3772363.3798713), [CityCure](https://doi.org/10.1145/3772363.3799077). |
