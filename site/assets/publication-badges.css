@@ -1,0 +1,48 @@
+.publication-badges {
+  display: inline;
+}
+
+.publication-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid #d5dfe8;
+  border-radius: 5px;
+  background: #f3f6f9;
+  color: #35475a;
+  font: 650 0.75rem/1.4 var(--sans, sans-serif);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.publication-badge + .publication-badge {
+  margin-inline-start: 4px;
+}
+
+.publication-badge.is-ranked {
+  border-color: #93acd3;
+  background: #e7effc;
+  color: #193e75;
+}
+
+.publication-label:has(.publication-badges) {
+  flex-wrap: wrap;
+}
+
+.publication-label .publication-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.publication-label .publication-badge + .publication-badge {
+  margin-inline-start: 0;
+}
+
+@media print {
+  .publication-badge,
+  .publication-badge.is-ranked {
+    border-color: #596d86;
+    background: #fff;
+    color: #172940;
+  }
+}
