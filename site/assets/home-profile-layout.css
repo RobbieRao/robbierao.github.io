@@ -1,0 +1,80 @@
+/* The profile takes 22% of the desktop grid. The rest splits 58:42. */
+@media (min-width: 701px) {
+  .folio-home .folio-shell {
+    grid-template-columns: minmax(212px, 22fr) minmax(0, 78fr);
+    column-gap: clamp(28px, 3.2vw, 58px);
+  }
+
+  .folio-home .identity-rail .profile-photo {
+    width: min(100%, clamp(174px, 13vw, 228px));
+    height: auto;
+    aspect-ratio: 10 / 11;
+    margin-bottom: 18px;
+  }
+}
+
+@media (min-width: 1101px) {
+  .folio-home .opening-editorial {
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    column-gap: clamp(28px, 3vw, 52px);
+  }
+}
+
+.folio-home .identity-rail .profile-name {
+  color: #1c2528;
+  font-size: clamp(25px, 1.75vw, 32px);
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.folio-home .identity-rail .profile-alias {
+  margin-bottom: 12px;
+}
+
+.folio-home .identity-rail .profile-role {
+  font-size: 15px;
+  line-height: 1.55;
+  margin-bottom: 11px;
+}
+
+.folio-home .identity-rail .profile-affiliation,
+.folio-home .identity-rail .profile-links li {
+  font-size: 14px;
+}
+
+.folio-home .identity-rail .primary-links {
+  gap: 2px 20px;
+}
+
+.folio-home .identity-rail .primary-links a {
+  padding-block: 6px;
+  color: #304947;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: #b9c8c4;
+  text-underline-offset: .3em;
+}
+
+.folio-home .identity-rail .primary-links a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 700px) {
+  .folio-home .identity-rail .profile {
+    --profile-photo-width: clamp(82px, 23vw, 106px);
+    grid-template-columns: var(--profile-photo-width) minmax(0, 1fr);
+    column-gap: 15px;
+  }
+
+  .folio-home .identity-rail .profile-photo {
+    width: var(--profile-photo-width);
+    height: auto;
+    aspect-ratio: 10 / 12;
+  }
+
+  .folio-home .identity-rail .profile-name {
+    font-size: clamp(22px, 5.7vw, 27px);
+  }
+}

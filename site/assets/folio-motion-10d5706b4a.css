@@ -1,0 +1,365 @@
+:root {
+  --motion-fast: 120ms;
+  --motion-standard: 200ms;
+  --motion-emphasized: 320ms;
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+  --motion-exit: cubic-bezier(.4,0,1,1);
+}
+
+.reading-track i {
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.reading-percent {
+  min-inline-size: 4ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-record-toggle::after,
+.profile-background > summary::after {
+  margin-block: 0;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.profile-record-toggle[aria-expanded="true"]::after,
+.profile-background[open] > summary::after {
+  margin-block: 0;
+}
+
+.folio-home .portfolio-media.work-media {
+  transition: transform var(--motion-standard) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+
+.folio-home .portfolio-media.work-media .open-label,
+.face-inspect-grid button::after {
+  transition: opacity var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.folio-home .portfolio-media.work-media video.work-video.is-playing {
+  transition: opacity var(--motion-fast) var(--motion-ease);
+}
+
+.image-viewer :is(button, .image-original),
+.face-study-head button,
+.profile-record-toggle {
+  transition: background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+:is(.image-viewer button, .face-study-head button, .profile-record-toggle):enabled:active {
+  background-color: color-mix(in srgb,currentColor 10%,transparent);
+}
+
+.image-viewer .image-stage:is([data-image-state="loading"], [data-image-state="error"]) {
+  overflow: hidden;
+}
+
+.image-viewer .image-stage[data-image-state="error"] .image-frame {
+  opacity: .32;
+}
+
+.image-viewer .image-status {
+  inset-block-start: calc(50% + var(--image-status-y, 0px));
+  inset-inline-start: calc(50% + var(--image-status-x, 0px));
+  width: max-content;
+  max-width: min(480px, calc(100% - 36px));
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 8px;
+  background: Canvas;
+  color: CanvasText;
+}
+
+.image-viewer .image-status:empty {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .folio-home :is(#research,#design) .portfolio-media.work-media:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image-viewer .image-stage[data-image-state="ready"] .image-asset {
+    animation: motion-settle var(--motion-fast) var(--motion-ease);
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    .image-dialog.image-viewer {
+      opacity: 0;
+      transition: opacity var(--motion-fast) var(--motion-exit),
+        display var(--motion-fast) allow-discrete,
+        overlay var(--motion-fast) allow-discrete;
+    }
+
+    .image-viewer[open] {
+      opacity: 1;
+      transition-timing-function: var(--motion-ease);
+    }
+
+    .image-viewer::backdrop {
+      opacity: 0;
+      transition: opacity var(--motion-fast) var(--motion-exit),
+        display var(--motion-fast) allow-discrete,
+        overlay var(--motion-fast) allow-discrete;
+    }
+
+    .image-viewer[open]::backdrop {
+      opacity: 1;
+      transition-timing-function: var(--motion-ease);
+    }
+
+    @starting-style {
+      .image-viewer[open], .image-viewer[open]::backdrop { opacity: 0; }
+    }
+  }
+
+  @supports selector(::details-content) {
+    :is(.profile-background,.news-archive,.home-board-index) {
+      &::details-content {
+        opacity: 0;
+        transition: opacity var(--motion-fast) var(--motion-exit),
+          content-visibility var(--motion-fast) allow-discrete;
+      }
+
+      &[open]::details-content {
+        opacity: 1;
+        transition-timing-function: var(--motion-ease);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+    --motion-emphasized: 0ms;
+  }
+}
+
+@keyframes motion-settle {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}
+
+/* Document opt-in lives in the head, before the browser commits its first frame. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: var(--motion-fast, 120ms);
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: enter-document var(--motion-fast, 120ms) var(--motion-ease, ease-out) both;
+    mix-blend-mode: normal;
+  }
+}
+
+@keyframes enter-document {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The summary keeps its tap target while the anchored menu settles below it. */
+.folio-header .section-menu > summary::after {
+  transition: transform var(--motion-fast, 120ms) var(--motion-ease, ease-out);
+}
+
+@supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+  .folio-header .section-menu::details-content {
+    transition: content-visibility var(--motion-fast, 120ms) allow-discrete;
+  }
+
+  .folio-header .section-menu .section-menu-links {
+    opacity: 0;
+    transform: translateY(-3px);
+    pointer-events: none;
+    transition: opacity var(--motion-fast, 120ms) var(--motion-exit, ease-in),
+                transform var(--motion-fast, 120ms) var(--motion-exit, ease-in);
+  }
+
+  .folio-header .section-menu[open] .section-menu-links {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition-timing-function: var(--motion-ease, ease-out);
+  }
+
+  @starting-style {
+    .folio-header .section-menu[open] .section-menu-links {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+@media (min-width: 761px) {
+  .folio-header nav > a[data-section]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -12px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0;
+    transform: scaleX(.7);
+    transition: opacity var(--motion-fast, 120ms) var(--motion-ease, ease-out),
+                transform var(--motion-fast, 120ms) var(--motion-ease, ease-out);
+  }
+
+  .folio-header nav > a[data-section][aria-current="location"]::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+#page-loader[open] {
+  transition: opacity var(--motion-fast, 120ms) var(--motion-ease, ease-out);
+}
+
+#page-loader.is-leaving {
+  transition-timing-function: var(--motion-exit, ease-in);
+}
+
+@starting-style {
+  #page-loader[open] { opacity: 0; }
+}
+
+#page-loader::backdrop { background: transparent; }
+
+.page-loader-fill {
+  transition: transform 50ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root), ::view-transition-new(root), ::view-transition-old(root) {
+    animation: none;
+  }
+
+  #page-loader[open], .page-loader-fill,
+  .folio-header .section-menu > summary::after,
+  .folio-header .section-menu .section-menu-links,
+  .folio-header nav > a[data-section]::after {
+    transition: none;
+  }
+
+  .folio-header .section-menu::details-content { transition: none; }
+}
+
+.canvas-detail.canvas-reader {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--motion-standard) var(--motion-ease),
+              transform var(--motion-standard) var(--motion-ease);
+}
+
+.canvas-detail.canvas-reader::backdrop {
+  opacity: 1;
+  transition: opacity var(--motion-standard) var(--motion-ease);
+}
+
+.canvas-detail.canvas-reader[data-closing] {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-exit);
+}
+
+.canvas-detail.canvas-reader[data-closing]::backdrop {
+  opacity: 0;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-exit);
+}
+
+.canvas-reader .canvas-reader-frame,
+.canvas-world .canvas-card-media img.canvas-poster,
+.canvas-world .canvas-cover-video.is-ready,
+.home-board-fallback,
+.home-board-stage {
+  transition: opacity var(--motion-fast) var(--motion-ease);
+}
+
+.home-board-stage,
+.home-board-slot.is-ready .home-board-fallback {
+  opacity: 0;
+}
+
+.home-board-slot.is-ready .home-board-stage {
+  opacity: 1;
+}
+
+.canvas-reader-retry {
+  display: inline-block;
+  padding: .45em .55em;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.canvas-controls output {
+  min-inline-size: 4ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-sidebar[data-chapter-menu] .case-toc:not([hidden]) {
+  transition: opacity var(--motion-fast) var(--motion-ease),
+              transform var(--motion-fast) var(--motion-ease);
+}
+
+.case-sidebar[data-chapter-menu] .case-toc[inert] {
+  opacity: 0;
+  transform: translateY(-3px);
+  transition-timing-function: var(--motion-exit);
+}
+
+.chapter-menu-toggle::after {
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+@starting-style {
+  .canvas-detail.canvas-reader[open] {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .canvas-detail.canvas-reader[open]::backdrop {
+    opacity: 0;
+  }
+  .case-sidebar[data-chapter-menu] .case-toc:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-detail.canvas-reader,
+  .canvas-detail.canvas-reader::backdrop,
+  .canvas-reader .canvas-reader-frame,
+  .canvas-world .canvas-card-media img.canvas-poster,
+  .canvas-world .canvas-cover-video.is-ready,
+  .home-board-stage,
+  .home-board-fallback,
+  .case-sidebar[data-chapter-menu] .case-toc:not([hidden]),
+  .chapter-menu-toggle::after {
+    transition: none;
+  }
+}
