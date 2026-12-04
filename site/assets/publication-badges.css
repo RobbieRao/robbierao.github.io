@@ -1,48 +1,47 @@
 .publication-badges {
-  display: inline;
-}
-
-.publication-badge {
-  display: inline-block;
-  padding: 1px 6px;
-  border: 1px solid #d5dfe8;
-  border-radius: 5px;
-  background: #f3f6f9;
-  color: #35475a;
-  font: 650 0.75rem/1.4 var(--sans, sans-serif);
-  white-space: nowrap;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  max-inline-size: 100%;
   vertical-align: baseline;
 }
 
-.publication-badge + .publication-badge {
-  margin-inline-start: 4px;
+.publication-badge {
+  color: #546274;
+  font: 450 0.75rem/1.35 var(--sans, sans-serif);
+  white-space: nowrap;
 }
 
 .publication-badge.is-ranked {
-  border-color: #93acd3;
-  background: #e7effc;
-  color: #193e75;
+  padding: 2px 7px 2px 6px;
+  border-inline-start: 2px solid #74869d;
+  border-radius: 3px;
+  background: #eef2f6;
+  color: #0f172a;
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  font-variant-numeric: tabular-nums;
 }
 
-.publication-label:has(.publication-badges) {
+:lang(zh) .publication-badge.is-ranked {
+  letter-spacing: normal;
+}
+
+#work-browser #research .publication-label:has(.publication-badges) {
   flex-wrap: wrap;
-}
-
-.publication-label .publication-badges {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.publication-label .publication-badge + .publication-badge {
-  margin-inline-start: 0;
+  gap: 5px 10px;
 }
 
 @media print {
-  .publication-badge,
+  .publication-badge {
+    color: #282828;
+  }
+
   .publication-badge.is-ranked {
-    border-color: #596d86;
-    background: #fff;
-    color: #172940;
+    border-inline-start-color: #333;
+    background: none;
+    color: #111;
   }
 }
