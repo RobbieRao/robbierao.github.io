@@ -1,11 +1,12 @@
 # Dated updates — sources and date meanings
 
-The owner approved the activity additions, the Swim the World / 召唤海洋小精灵 merge, full dates, and a collapsible archive on 2026-10-28. The homepage keeps six recent entries visible and twelve older entries in native HTML `details`. No JavaScript is required. The order is descending across both lists.
+The owner approved the activity additions, the Swim the World / 召唤海洋小精灵 merge, full dates, and a collapsible archive on 2026-10-28. The homepage keeps six recent entries visible and thirteen older entries in native HTML `details`. No JavaScript is required. The order is descending across both lists.
 
 An update may use the event day, publication day, or public announcement day. The date does not imply an appointment started on that day. The evidence table below preserves conference periods and date provenance; public news uses short event statements. No individual presentation or attendance is inferred from coauthorship.
 
 | Homepage date | Record | Date basis |
 | --- | --- | --- |
+| 2026-12-04 | AHFE 2027 presentation acceptance | Website announcement date. The owner supplied the acceptance notice and confirmed the full-paper format. The [conference site](https://ahfe.org/) confirms July 26–30, 2027 at the University of Málaga. |
 | 2026-12-04 | Energy Strategy Reviews acceptance | The owner supplied the journal’s editorial decision dated December 4, plus the title page and their machine-learning analysis contribution. |
 | 2026-12-04 | Bangkok AI & Robotics Hackathon selection | Date of the website announcement. The owner supplied the selection notice. The [MIT Media Lab event page](https://www.media.mit.edu/events/ai-robotics-hackathon-bangkok-2026/) confirms December 14–18, 2026 and the joint organizers. |
 | 2026-12-01 | TAFFC issue publication | Date of the publisher’s Crossref metadata deposit in UTC. [IEEE Xplore](https://ieeexplore.ieee.org/document/11602690/) confirms volume 17, issue 4, pages 5114–5133 (Oct.–Dec. 2026) and the earlier online publication on July 9, 2026. The issue’s exact release day is unspecified. |
