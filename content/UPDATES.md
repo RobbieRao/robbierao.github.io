@@ -26,8 +26,8 @@ An update may use the event day, publication day, or public announcement day. Th
 
 ## Publication labels
 
-- The [CCF directory](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml) lists [IEEE VR](https://www.ccf.org.cn/Academic_Evaluation/CGAndMT/) and [CHI](https://www.ccf.org.cn/Academic_Evaluation/HCIAndPC/) as A conferences and [IEEE Transactions on Affective Computing](https://www.ccf.org.cn/Academic_Evaluation/AI/) as a B journal. The conference tier describes the venue and applies to full or regular papers. CHI Extended Abstracts carry their publication type.
-- IEEE Transactions on Affective Computing is [SCIE and JCR Q1](https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf). Energy Strategy Reviews is [SCIE in Energy & Fuels](https://uefiscdi.gov.ro/resource-865584-JCR_2024.iunie2025.pdf#page=219) and [JCR Q1 for 2025](https://www.iit.comillas.edu/publicacion/info_revista/en/447/Energy_Strategy_Reviews).
+- The [CCF directory](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml) lists [IEEE VR](https://www.ccf.org.cn/Academic_Evaluation/CGAndMT/) and [CHI](https://www.ccf.org.cn/Academic_Evaluation/HCIAndPC/) as A conferences and [IEEE Transactions on Affective Computing](https://www.ccf.org.cn/Academic_Evaluation/AI/) as a B journal. The conference tier describes the venue and applies to full or regular papers. CHI Extended Abstracts display both their publication type and the CCF-A venue label.
+- IEEE Transactions on Affective Computing is [SCIE and JCR Q1](https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf). Energy Strategy Reviews is [SCIE in Energy & Fuels](https://uefiscdi.gov.ro/resource-865584-JCR_2024.iunie2025.pdf#page=219) and [JCR Q1 for 2025](https://www.iit.comillas.edu/publicacion/info_revista/en/447/Energy_Strategy_Reviews). The site displays one SCI Q1 badge (SCI 一区 in Chinese) for SCIE journals in JCR Q1. This badge takes priority over CCF-B on the site.
 
 ## Scope and attribution
 
