@@ -26,6 +26,10 @@
   overflow-wrap: anywhere;
 }
 
+.publication-badge[hidden] {
+  display: none;
+}
+
 .publication-badge.is-ranked {
   --plaque-face: #20282e;
   --plaque-edge: #3b444a;
