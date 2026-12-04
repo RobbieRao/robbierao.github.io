@@ -2,72 +2,99 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
+  gap: 5px 8px;
   max-inline-size: 100%;
   vertical-align: middle;
 }
 
 .publication-badge {
-  display: inline-block;
+  --plaque-face: #f3f0e9;
+  --plaque-edge: #d9d1c3;
+  --plaque-foot: #c5bba9;
+  --plaque-ink: #4a443a;
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
   padding: 3px 9px;
-  border: 1px solid #bfcbd8;
-  border-radius: 7px;
-  background: linear-gradient(180deg, #fff, #eaf0f6);
-  box-shadow: inset 0 1px 0 #fff, 0 2px 0 #c3ceda, 0 4px 7px rgb(27 45 65 / 12%);
-  color: #33465d;
-  font: 700 0.8125rem/1.25 var(--sans, sans-serif);
-  white-space: nowrap;
+  border: 1px solid var(--plaque-edge);
+  border-bottom: 2px solid var(--plaque-foot);
+  border-radius: 2px;
+  background: var(--plaque-face);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 46%), 0 3px 7px -3px rgb(30 30 25 / 24%);
+  color: var(--plaque-ink);
+  font: 650 0.75rem/1.25 var(--sans, sans-serif);
+  overflow-wrap: anywhere;
 }
 
 .publication-badge.is-ranked {
-  --badge-top: #3b608f;
-  --badge-bottom: #203c62;
-  --badge-edge: #233e60;
-  --badge-base: #152841;
-  padding: 4px 10px;
-  border-color: var(--badge-edge);
-  background: linear-gradient(180deg, var(--badge-top), var(--badge-bottom));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 30%), 0 2px 0 var(--badge-base), 0 4px 8px rgb(21 40 65 / 24%);
-  color: #fff;
+  --plaque-face: #20282e;
+  --plaque-edge: #3b444a;
+  --plaque-foot: #11181d;
+  --plaque-ink: #f6e8ca;
+  padding: 2px 10px;
+  box-shadow: inset 0 1px 0 rgb(246 232 202 / 21%), 0 4px 8px -3px rgb(17 24 29 / 36%);
   font-size: 0.875rem;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-}
-
-.publication-badge.is-ranked[data-en="SCI Q1"] {
-  --badge-top: #307267;
-  --badge-bottom: #185148;
-  --badge-edge: #205149;
-  --badge-base: #123d37;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
 }
 
 :lang(zh) .publication-badge.is-ranked {
   letter-spacing: normal;
 }
 
+.publication-badges.is-paired {
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  border-radius: 2px;
+  box-shadow: 0 4px 8px -3px rgb(17 24 29 / 32%);
+}
+
+.publication-badges.is-paired > .is-ranked {
+  flex: none;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: inset 0 1px 0 rgb(246 232 202 / 21%);
+  font-size: 0.75rem;
+}
+
+.publication-badges.is-paired > .publication-badge:last-child {
+  border-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 46%);
+}
+
 #work-browser #research .publication-label:has(.publication-badges) {
   flex-wrap: wrap;
-  gap: 7px 10px;
+  gap: 6px 10px;
   margin-bottom: 9px;
 }
 
+#work-browser #research .publication-label > .publication-badges {
+  margin-inline-start: auto;
+}
+
 @media print {
-  .publication-badge {
+  .publication-badge,
+  .publication-badge.is-ranked {
     padding: 1px 6px;
-    border-color: #919191;
+    border: 1px solid #888;
     background: none;
     box-shadow: none;
-    color: #282828;
+    color: #242424;
     font-size: 0.75rem;
   }
 
   .publication-badge.is-ranked {
-    padding: 1px 6px;
     border-color: #333;
-    background: none;
-    box-shadow: none;
     color: #111;
-    font-size: 0.75rem;
+  }
+
+  .publication-badges.is-paired,
+  .publication-badges.is-paired > .publication-badge {
+    box-shadow: none;
   }
 }
