@@ -1,11 +1,21 @@
-const query = new URLSearchParams(location.search).get('lang');
-let saved = '';
-try { saved = localStorage.getItem('robbie-language') || ''; } catch {}
-export let language = query === 'zh' || query === 'en' ? query : saved === 'zh' ? 'zh' : 'en';
-if (query === 'zh' || query === 'en') { try { localStorage.setItem('robbie-language', language); } catch {} }
-// A query-free page may have opened in either saved language. Remember this
-// entry's choice so Back can restore it without guessing from today's setting.
-history.replaceState({...history.state, robbieLanguage: language}, '', location.href);
+import { detectRegionalLanguage } from './geo-language.js';
+
+// The old preference key was also written by navigation and cannot identify a manual choice.
+const preferenceKey = 'robbie-language-preference';
+const embedded = window.parent !== window;
+const localeCode = value => value === 'en' || value === 'zh' ? value : '';
+const queryLanguage = () => localeCode(new URLSearchParams(location.search).get('lang'));
+
+function preferredLocale() {
+  const explicit = queryLanguage();
+  if (explicit) return explicit;
+  try { return localeCode(localStorage.getItem(preferenceKey)); } catch { return ''; }
+}
+
+let preference = preferredLocale();
+let regionalLanguage = 'en';
+let regionalRequest;
+export let language = preference || regionalLanguage;
 export const t = (en, zh) => language === 'zh' ? zh : en;
 // Build-generated, page-local copy: no network request or top-level await.
 let translations = {};
@@ -37,7 +47,8 @@ export function localize(root = document) {
     if (!link.getAttribute('href').startsWith('/') || link.getAttribute('href').startsWith('//')) return;
     const url = new URL(link.href);
     if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
-    url.searchParams.set('lang', language);
+    if (preference) url.searchParams.set('lang', language);
+    else url.searchParams.delete('lang');
     link.href = url.pathname + url.search + url.hash;
   });
 }
@@ -49,23 +60,39 @@ function apply() {
   document.dispatchEvent(new CustomEvent('languagechange', { detail: { language } }));
 }
 
+function refreshLanguage() {
+  language = preference || regionalLanguage;
+  history.replaceState({...history.state, robbieLanguage: language}, '', location.href);
+  apply();
+}
+
+function requestRegionalLanguage() {
+  if (preference || embedded || regionalRequest) return;
+  regionalRequest = detectRegionalLanguage().then(result => {
+    regionalLanguage = result;
+    if (!preference && language !== result) refreshLanguage();
+  });
+}
+
 document.addEventListener('click', event => {
   if (!event.target.closest('.language-toggle')) return;
-  language = language === 'en' ? 'zh' : 'en';
-  try { localStorage.setItem('robbie-language', language); } catch {}
+  preference = language === 'en' ? 'zh' : 'en';
+  try { localStorage.setItem(preferenceKey, preference); } catch {}
   const url = new URL(location.href);
-  url.searchParams.set('lang', language);
-  // Keep the navigation state used by the portfolio reader and work filters.
-  history.replaceState({...history.state, robbieLanguage: language}, '', url.pathname + url.search + url.hash);
-  apply();
+  url.searchParams.set('lang', preference);
+  // Keep navigation state used by the portfolio reader and work filters.
+  history.replaceState(history.state, '', url);
+  refreshLanguage();
 });
+
 window.addEventListener('popstate', () => {
-  const query = new URLSearchParams(location.search).get('lang');
-  const next = query === 'en' || query === 'zh' ? query : history.state?.robbieLanguage;
-  if ((next === 'en' || next === 'zh') && next !== language) {
-    language = next;
-    try { localStorage.setItem('robbie-language', language); } catch {}
-    apply();
+  const next = preferredLocale();
+  if (next !== preference) {
+    preference = next;
+    refreshLanguage();
   }
+  requestRegionalLanguage();
 });
-apply();
+
+refreshLanguage();
+requestRegionalLanguage();
