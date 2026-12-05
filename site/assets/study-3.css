@@ -1,0 +1,116 @@
+.phd-research-preview {
+  --phd-preview-image-height: clamp(74px, 5.75vw, 92px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "media copy action";
+  align-items: center;
+  gap: 0 clamp(16px, 2.1vw, 32px);
+  padding-block: 11px;
+  border-block: 1px solid #dce4e0;
+  scroll-margin-top: 84px;
+}
+
+.phd-preview-media {
+  grid-area: media;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phd-preview-media img {
+  display: block;
+  height: var(--phd-preview-image-height);
+  object-fit: cover;
+}
+
+.phd-preview-face {
+  width: calc(var(--phd-preview-image-height) * .8);
+}
+
+.phd-preview-eeg {
+  width: calc(var(--phd-preview-image-height) * 1.3333);
+  border-radius: 4px;
+}
+
+.phd-preview-copy {
+  grid-area: copy;
+}
+
+.phd-preview-copy h3 {
+  margin: 0 0 3px;
+  color: #263638;
+  font: 650 1.0625rem/1.3 var(--sans);
+  letter-spacing: -.01em;
+}
+
+.phd-preview-copy p {
+  margin: 0;
+  color: #485757;
+  font: 400 .9375rem/1.45 var(--sans);
+  text-wrap: pretty;
+}
+
+.phd-preview-action {
+  grid-area: action;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  color: #34514e;
+  font: 650 .875rem/1.35 var(--sans);
+  text-decoration: underline;
+  text-decoration-color: #95aaa5;
+  text-underline-offset: .28em;
+  transition: color var(--motion-fast) var(--motion-ease),
+    text-decoration-color var(--motion-fast) var(--motion-ease);
+}
+
+.phd-preview-action:is(:hover, :focus-visible) {
+  color: #173d38;
+  text-decoration-color: currentColor;
+}
+
+.phd-preview-action:focus-visible {
+  outline: 2px solid #3458a5;
+  outline-offset: 2px;
+}
+
+.perception-intro .study3-jump {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+}
+
+.study3-stimuli-title,
+.perception-section.study3-fieldwork h2 {
+  margin: 0 0 12px;
+  color: var(--perception-ink);
+  font: 550 clamp(21px, 2.1vw, 28px)/1.24 var(--sans);
+  letter-spacing: -.025em;
+}
+
+.perception-section.study3-fieldwork .study3-setup-lead {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 610px) {
+  .phd-research-preview {
+    --phd-preview-image-height: clamp(47px, 15vw, 65px);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "media copy" "media action";
+    column-gap: 12px;
+    padding-block: 8px 5px;
+  }
+
+  .phd-preview-copy {
+    padding-top: 4px;
+  }
+
+  .phd-preview-copy p {
+    font-size: .875rem;
+  }
+
+  .phd-preview-action {
+    padding-inline: 0;
+  }
+}
