@@ -61,6 +61,70 @@
   text-decoration-color: currentColor;
 }
 
+.profile-record-more {
+  padding-block-start: 6px;
+}
+
+@container (min-width: 640px) {
+  .opening-editorial .profile-summary {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-summary #honors li {
+    padding-block-end: 6px;
+  }
+
+  .profile-summary #honors li + li {
+    padding-block-start: 6px;
+  }
+
+  .profile-summary .profile-record-more:not([open]) {
+    margin-block-start: auto;
+  }
+
+  .profile-summary .profile-record-more:not([open]) > summary {
+    align-content: end;
+    padding-block-end: 16px;
+  }
+}
+
+.profile-record-more > summary {
+  margin-block-start: 0;
+  min-height: 44px;
+  align-content: center;
+  list-style: none;
+}
+
+.profile-record-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-record-more:not([open]) .when-expanded,
+.profile-record-more[open] .when-folded {
+  display: none;
+}
+
+.profile-record-more[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) {
+    .profile-record-more::details-content {
+      opacity: 0;
+      transition: opacity var(--motion-fast) var(--motion-exit),
+        content-visibility var(--motion-fast) allow-discrete;
+    }
+
+    .profile-record-more[open]::details-content {
+      opacity: 1;
+      transition-timing-function: var(--motion-ease);
+    }
+  }
+}
+
 @media (max-width: 700px) {
   .folio-home .identity-rail .profile {
     --profile-photo-width: clamp(82px, 23vw, 106px);
